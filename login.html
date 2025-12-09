@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>System Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-page">
+  <main class="login-main">
+    
+    <section class="login-card" id="loginCard">
+      
+      <div class="login-switcher">
+        <button id="switchAdmin" class="switch-btn active" data-target="admin">
+          <i class="fa-solid fa-lock"></i> Admin
+        </button>
+        <button id="switchClient" class="switch-btn" data-target="client">
+          <i class="fa-brands fa-facebook"></i> Client
+        </button>
+      </div>
+      
+      <div class="forms-container">
+          
+        <div class="login-form active" data-login-type="admin">
+            <h2 class="card-header primary-text">Admin Login</h2>
+            <div class="form-group">
+                <input id="adminUsername" placeholder="Username" />
+                <input id="adminPassword" type="password" placeholder="Password" />
+                <button onclick="adminLogin()" class="btn-primary btn-full-width">
+                    <i class="fa-solid fa-right-to-bracket"></i> Admin Log In
+                </button>
+                <p id="adminErrorMsg" class="error-msg"></p>
+            </div>
+        </div>
+        
+        <div class="login-form" data-login-type="client">
+            <h2 class="card-header secondary-text">Client Access</h2>
+            <div class="form-group">
+                <input id="clientFbId" placeholder="Your Facebook ID/Name" /> 
+                
+                <button onclick="clientLogin()" class="btn-primary btn-full-width facebook-btn">
+                    <i class="fa-brands fa-facebook-f"></i> Client Log In
+                </button>
+                
+                <button onclick="clientRequestAccess()" class="btn-ghost btn-full-width">
+                    <i class="fa-solid fa-paper-plane"></i> Send Access Request
+                </button>
+                
+                <p id="clientErrorMsg" class="error-msg"></p>
+            </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>
